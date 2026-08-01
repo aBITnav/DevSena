@@ -30,6 +30,20 @@ We were suggested to include more features to it such as using the same for robb
 
 
 
+## System Documentation
+
+### Machine Learning Architecture
+The core of our accident detection system is based on Computer Vision and Deep Learning techniques.
+- **Data Preprocessing:** Input images from CCTV feeds are decoded, converted to RGB, and resized to a standard dimension (e.g., 224x224). Image augmentation techniques (rotation, zoom, shifts, shear, and flips) are applied during training to improve the model's robustness.
+- **Model Architecture:** The system employs Convolutional Neural Networks (CNNs). We extract spatial features using convolution and pooling layers. Currently, we utilize a custom CNN, but our roadmap includes transitioning to advanced architectures like **ResNet50** to achieve higher accuracy through deep residual learning.
+- **Classification:** The extracted features are flattened and passed through dense fully connected layers. The final output layer uses softmax/sigmoid activation to classify the event into categories such as Accident, Fire, Flood, or Robbery.
+
+### LLM Architecture
+To enhance the system beyond visual detection, we plan to integrate Large Language Models (LLMs) to provide rich, context-aware reporting and automated alerting.
+- **Contextual Analysis & Reporting:** When an incident is detected by the CV model, the LLM will generate a human-readable, detailed description of the scene. It interprets structured data (incident type, time, location, severity estimation) to produce an actionable narrative.
+- **Automated Dispatching:** The LLM can automatically draft alert messages for emergency services (Police, Fire Department, Ambulance) and prioritize them based on the severity of the incident detected.
+- **Querying & Insights:** First responders or operators can interact with the system via a natural language interface powered by the LLM, enabling them to quickly request information about historical accident trends or specific incident logs.
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 Please make sure to update tests as appropriate.
